@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const { swaggerUi, specs } = require("./swagger");
+const categorias = require("./routes/categorias");
+const noticias = require("./routes/noticias");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -18,9 +20,11 @@ app.use(
   })
 );
 
-const routes = require("./routes/rota");
-app.use("/", routes);
+// rotas
+app.use("/categorias", categorias);
+app.use("/noticias", noticias);
 
+// servidor
 app.listen(port, () => {
   console.log(`Servidor executando em http://localhost:${port}`);
 });
